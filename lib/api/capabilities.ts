@@ -45,6 +45,7 @@ import {
   X402_SCHEME,
   priceToUsdcUnits,
 } from "../x402/config";
+import { RESEARCH_MANIFEST_CACHE_CONTROL } from "../research/manifest";
 import { VS_CACHE_HEADERS } from "../server/vs-cache";
 
 export const CAPABILITIES_ROUTE = "/api/capabilities" as const;
@@ -577,7 +578,7 @@ export function buildCapabilityDocument(
       id: "research.manifest.get",
       path: "/api/research/manifest",
       summary: "Supported public research adapters and category policies.",
-      cacheControl: "no-store",
+      cacheControl: RESEARCH_MANIFEST_CACHE_CONTROL,
     }),
     makePublicReadEndpoint({
       id: "share.card.get",
